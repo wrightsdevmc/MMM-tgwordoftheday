@@ -1,37 +1,43 @@
-# MMM-eswordoftheday
+# MMM-tgwordoftheday
 
-This an extension for the [MagicMirror](https://github.com/MichMich/MagicMirror).
+A module for [MagicMirror²](https://github.com/MagicMirrorOrg/MagicMirror) that shows the Tagalog word of the day from [tagalog.com](https://www.tagalog.com/word-of-the-day/): the word, its English meaning, and an example sentence with its translation. No account is needed.
 
-It presents a spanish word with an english definition, as well as two spanish/english example sentences.  Data is scraped from [SpanishDict!](https://www.spanishdict.com/wordoftheday)  No account is required
-
-## Screenshot
-![wotd](https://user-images.githubusercontent.com/57517624/119223669-c876bc80-bb4e-11eb-94d3-d0f9dab0e30f.png)
-
+Based on [MMM-eswordoftheday](https://github.com/daniel-windsor/MMM-eswordoftheday) by Daniel Windsor.
 
 ## Installation
-Open a terminal session, navigate to your MagicMirror's `modules` folder and execute:
-````
-git clone https://github.com/daniel-windsor/MMM-eswordoftheday.git
-cd MMM-eswordoftheday
-npm install
-````
 
-Activate the module by adding it to the config.js file as shown below.
+In a terminal, go to your MagicMirror's `modules` folder and run:
+
+```
+git clone https://github.com/wrightsdevmc/MMM-tgwordoftheday.git
+cd MMM-tgwordoftheday
+npm install
+```
+
+Then add the module to `config/config.js`.
 
 ## Using the module
-````javascript
+
+```javascript
 modules: [
-{
-  module: 'MMM-eswordoftheday',
-  position: 'bottom_left',
-}
-````
+  {
+    module: "MMM-tgwordoftheday",
+    position: "bottom_left",
+  },
+]
+```
 
 ## Config
-The entry in `config.js` can include the following options:
 
-|Option|Description|Default Value|Accepted Values|
+| Option | What it does | Default | Accepted values |
 |---|---|---|---|
-|`showExamples`|Toggle examples of the word being used in a sentence|true|`true / false`|
-|`showExampleTranslations`|If examples are shown, also show their english translations|true|`true / false`|
+| `showExamples` | Show the example sentence | `true` | `true` / `false` |
+| `showExampleTranslations` | Also show the English translation of the example | `true` | `true` / `false` |
+| `updateInterval` | How often to check for a new word, in milliseconds | `21600000` (6 hours) | number |
+| `retryDelay` | How long to wait after a failed fetch before trying again, in milliseconds | `300000` (5 minutes) | number |
 
+## Tests
+
+```
+npm test
+```

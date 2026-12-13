@@ -1,43 +1,22 @@
 const NodeHelper = require("node_helper")
-const axios = require('axios')
-const cheerio = require('cheerio')
+const axios = require("axios")
+const { parseWordOfTheDay } = require("./parse")
+
+const URL = "https://www.tagalog.com/word-of-the-day/"
 
 module.exports = NodeHelper.create({
-  socketNotificationReceived: function(notification, payload) {
-    if (notification === "MMM-tgwordoftheday-GET_WORD") {
-      const url = "https://www.tagalog.com/word-of-the-day/";
+  socketNotificationReceived: function (notification) {
+    if (notification !== "MMM-tgwordoftheday-GET_WORD") return
 
-      axios.get(url).then(({ data }) => {
-        const $ = cheerio.load(data);
-  
-        const container = $(".entry--1qTEOKKt")[0];
-
-        const word = $(container).find("h3");
-        const translation = word.next();
-
-        const exampleContainer = $(container).find('ol').first().children()
-        const firstExample = exampleContainer.first().children()
-        const secondExample = exampleContainer.next().children()
-
-        const examples = {
-          one: {
-            spanish: firstExample.first().text(),
-            english: firstExample.next().text()
-          },
-          two: {
-            spanish: secondExample.first().text(),
-            english: secondExample.next().text()
-          }
-        }
-  
-        const processed = { 
-          word: word.text(),
-          translation: translation.text(),
-          examples: examples
-        }
-
-        this.sendSocketNotification("MMM-eswordoftheday-RETURN_WORD", processed)
+    axios.get(URL, { headers: { "User-Agent": "MagicMirror MMM-tgwordoftheday" } })
+      .then(({ data }) => {
+        const word = parseWordOfTheDay(data)
+        if (!word) throw new Error("could not find the word of the day on the page")
+        this.sendSocketNotification("MMM-tgwordoftheday-RETURN_WORD", word)
       })
-    }
-  }
+      .catch((err) => {
+        console.error("MMM-tgwordoftheday:", err.message)
+        this.sendSocketNotification("MMM-tgwordoftheday-ERROR", err.message)
+      })
+  },
 })

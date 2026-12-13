@@ -1,16 +1,19 @@
 {
-  "name": "mmm-eswordoftheday",
-  "version": "1.1.0",
-  "description": "",
-  "main": "MMM-eswordoftheday.js",
+  "name": "mmm-tgwordoftheday",
+  "version": "2.0.0",
+  "description": "MagicMirror module that shows the tagalog.com Tagalog word of the day",
+  "main": "MMM-tgwordoftheday.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test"
   },
-  "keywords": [],
+  "keywords": ["MagicMirror", "Tagalog", "word of the day"],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
-    "axios": "^0.21.1",
-    "cheerio": "^1.0.0-rc.9"
+    "axios": "^1.13.2",
+    "cheerio": "^1.1.2"
   }
 }
